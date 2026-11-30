@@ -9,6 +9,8 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-11-30
+
 ### Fixed
 
 - Anthropic models failing with `TypeError: Cannot instantiate typing.Union`
@@ -530,7 +532,8 @@ Initial public release.
 - PyPI packaging metadata (license, classifiers, project URLs).
 - Support for Python 3.10–3.13.
 
-[Unreleased]: https://github.com/dansclearov/oi/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/dansclearov/oi/compare/v0.6.3...HEAD
+[0.6.3]: https://github.com/dansclearov/oi/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/dansclearov/oi/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/dansclearov/oi/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/dansclearov/oi/compare/v0.5.4...v0.6.0
