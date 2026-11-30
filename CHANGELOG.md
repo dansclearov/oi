@@ -9,6 +9,12 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+### Fixed
+
+- Anthropic models failing with `TypeError: Cannot instantiate typing.Union`
+  when an install paired pydantic-ai older than 2.60 with the Anthropic SDK
+  2.x. The minimum pydantic-ai is now 2.60.0.
+
 ## [0.6.2] - 2026-11-19
 
 ### Added
