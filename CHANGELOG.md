@@ -9,6 +9,11 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+### Changed
+
+- The `astra` alias now points to GPT-6.3 Astra (`gpt-6.3-astra`), replacing
+  GPT-6.2 Astra.
+
 ## [0.6.3] - 2026-11-30
 
 ### Fixed

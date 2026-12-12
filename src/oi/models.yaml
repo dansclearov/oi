@@ -4,7 +4,7 @@ aliases:
   haiku: anthropic/claude-haiku-5-5
   opus: anthropic/claude-opus-5-5
   fable: anthropic/claude-fable-5-2
-  astra: openai-responses/gpt-6.2-astra
+  astra: openai-responses/gpt-6.3-astra
   sol: openai-responses/gpt-6.2-sol
   terra: openai-responses/gpt-6.1-terra
   luna: openai-responses/gpt-6-luna
@@ -52,7 +52,7 @@ anthropic:
       anthropic_cache_tool_definitions: '5m'
 
 openai-responses:
-  gpt-6.2-astra:
+  gpt-6.3-astra:
     supports_thinking: true
     supports_search: true
     supports_vision: true
