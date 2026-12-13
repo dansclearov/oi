@@ -15,6 +15,7 @@ from typing import Callable, Optional
 
 from markdown_it import MarkdownIt
 from markdown_it.rules_block import StateBlock
+from markdown_it.rules_inline import StateInline
 from markdown_it.token import Token
 from mdit_py_plugins.amsmath import amsmath_plugin
 from mdit_py_plugins.dollarmath import dollarmath_plugin
@@ -76,7 +77,29 @@ def make_parser() -> MarkdownIt:
             rule.alt = list(_PARAGRAPH_INTERRUPTERS)
             rule.fn = _wrap_block_rule(rule.fn)
     md.block.ruler.__cache__ = None
+    for rule in md.inline.ruler.__rules__:
+        if rule.name == "math_inline":
+            rule.fn = _wrap_inline_rule(rule.fn)
+    md.inline.ruler.__cache__ = None
     return md
+
+
+def _wrap_inline_rule(rule: Callable) -> Callable:
+    """Leave a `$` that opens prose as text, so the next `$` can open math.
+
+    In "a **$1,000,000 prize**, hence **$P \\neq NP$**" the first two dollars
+    pair up; refusing that span lets the second one open the real formula.
+    """
+
+    def inline_rule(state: StateInline, silent: bool) -> bool:
+        start = state.pos
+        if not rule(state, True):
+            return False
+        span = state.src[start : state.pos].strip("$")
+        state.pos = start
+        return looks_like_math(span) and rule(state, silent)
+
+    return inline_rule
 
 
 def _wrap_block_rule(rule: Callable) -> Callable:
@@ -140,7 +163,7 @@ _PROSE_RE = re.compile(r"^\d[\d.,]*\s+[A-Za-z]")
 
 
 def looks_like_math(tex: str) -> bool:
-    """`$6. Unterminated $` parses as math; a number followed by prose isn't."""
+    """A number followed by prose (`$6. Unterminated $`) is a price, not math."""
     return not (_PROSE_RE.match(tex) and not re.search(r"[\\^_={}]", tex))
 
 
@@ -158,11 +181,7 @@ class MathInlineMixin(MarkdownBlock):
         children: list[Token] = []
         runs: list[tuple[str, Optional[latex.MathImage]]] = []
         for child in token.children:
-            if child.type not in INLINE_MATH_TOKENS or not looks_like_math(
-                child.content
-            ):
-                if child.type in INLINE_MATH_TOKENS:
-                    child = Token("text", "", 0, content=f"${child.content}$")
+            if child.type not in INLINE_MATH_TOKENS:
                 children.append(child)
                 continue
             image = latex.render(child.content, display=False)

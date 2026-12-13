@@ -14,6 +14,12 @@ config/`models.yaml` format, alias names).
 - The `astra` alias now points to GPT-6.3 Astra (`gpt-6.3-astra`), replacing
   GPT-6.2 Astra.
 
+### Fixed
+
+- A dollar amount followed by a formula in the same paragraph (`**$1,000,000
+  prize**, hence **$P \neq NP$**`) no longer shows the formula as raw LaTeX:
+  the price's `$` used to pair with the formula's opening `$`.
+
 ## [0.6.3] - 2026-11-30
 
 ### Fixed

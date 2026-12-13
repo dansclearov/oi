@@ -96,6 +96,22 @@ def test_looks_like_math():
     assert looks_like_math("6")
 
 
+def test_price_does_not_swallow_the_formula_after_it():
+    from oi.tui.markdown import make_parser
+
+    source = (
+        "win a **$1,000,000 Millennium Prize**, because you would have "
+        "just proven **$\\text{P} \\neq \\text{NP}$**."
+    )
+    inline = make_parser().parse(source)[1]
+    assert inline.children is not None
+    math = [child.content for child in inline.children if child.type == "math_inline"]
+    assert math == ["\\text{P} \\neq \\text{NP}"]
+    text = "".join(child.content for child in inline.children if child.type == "text")
+    assert "$1,000,000 Millennium Prize" in text
+    assert [child.type for child in inline.children].count("strong_open") == 2
+
+
 def test_newlines_inside_math_are_whitespace(sender):
     _, cols, rows = latex.rasterize("a +\nb", METRICS, display=True)
     assert cols > 0 and rows > 0
