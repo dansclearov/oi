@@ -9,6 +9,8 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-19
+
 ### Added
 
 - New `helium` alias for Google's Gemini 4 Helium (`gemini-4-helium`).
@@ -554,7 +556,8 @@ Initial public release.
 - PyPI packaging metadata (license, classifiers, project URLs).
 - Support for Python 3.10–3.13.
 
-[Unreleased]: https://github.com/dansclearov/oi/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/dansclearov/oi/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/dansclearov/oi/compare/v0.6.3...v0.7.0
 [0.6.3]: https://github.com/dansclearov/oi/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/dansclearov/oi/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/dansclearov/oi/compare/v0.6.0...v0.6.1
