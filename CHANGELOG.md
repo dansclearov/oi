@@ -9,10 +9,21 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+### Added
+
+- New `helium` alias for Google's Gemini 4 Helium (`gemini-4-helium`).
+
 ### Changed
 
 - The `astra` alias now points to GPT-6.3 Astra (`gpt-6.3-astra`), replacing
   GPT-6.2 Astra.
+
+### Removed
+
+- **Breaking:** the `hydrogen` and `argon` aliases and their models
+  (`gemini-4-hydrogen`, `gemini-4-argon`) are no longer built in, as Google is
+  retiring both; use `helium`, `carbon` or `neon`, or re-add the old models in
+  your own `models.yaml`.
 
 ### Fixed
 
