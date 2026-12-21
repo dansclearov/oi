@@ -9,6 +9,14 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+### Changed
+
+- The `sonnet` alias (and default model) now points to Claude Sonnet 5.6
+  (`claude-sonnet-5-6`) and `opus` to Claude Opus 5.6 (`claude-opus-5-6`),
+  replacing their 5.5 versions. Thinking is always on for both, so
+  `--no-thinking` only hides the trace on `sonnet` now, as it already did on
+  `opus`.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

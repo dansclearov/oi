@@ -36,6 +36,8 @@ ANTHROPIC_ALWAYS_THINKING_PREFIXES = (
     "claude-fable-5",
     "claude-mythos-5",
     "claude-opus-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
 )
 
 # Anthropic models that reject `{"type": "disabled"}` but still have an off

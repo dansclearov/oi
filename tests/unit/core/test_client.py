@@ -425,7 +425,14 @@ class TestLLMClient:
         }
 
     @pytest.mark.parametrize(
-        "model_id", ["claude-opus-5-5", "claude-fable-5-1", "claude-fable-5-2"]
+        "model_id",
+        [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "claude-fable-5-1",
+            "claude-fable-5-2",
+        ],
     )
     def test_chat_omits_thinking_for_always_thinking_models(
         self, monkeypatch, model_id
@@ -459,6 +466,8 @@ class TestThinkingForcedOn:
         ("provider", "model_id", "expected"),
         [
             ("anthropic", "claude-opus-5-5", True),
+            ("anthropic", "claude-opus-5-6", True),
+            ("anthropic", "claude-sonnet-5-6", True),
             ("anthropic", "claude-fable-5-1", True),
             ("anthropic", "claude-opus-5", False),
             ("anthropic", "claude-sonnet-5", False),
