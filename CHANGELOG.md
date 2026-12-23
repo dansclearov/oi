@@ -9,6 +9,8 @@ config/`models.yaml` format, alias names).
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-23
+
 ### Changed
 
 - The `sonnet` alias (and default model) now points to Claude Sonnet 5.6
@@ -566,7 +568,8 @@ Initial public release.
 - PyPI packaging metadata (license, classifiers, project URLs).
 - Support for Python 3.10–3.13.
 
-[Unreleased]: https://github.com/dansclearov/oi/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/dansclearov/oi/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/dansclearov/oi/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/dansclearov/oi/compare/v0.6.3...v0.7.0
 [0.6.3]: https://github.com/dansclearov/oi/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/dansclearov/oi/compare/v0.6.1...v0.6.2
