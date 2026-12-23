@@ -16,6 +16,8 @@ config/`models.yaml` format, alias names).
   replacing their 5.5 versions. Thinking is always on for both, so
   `--no-thinking` only hides the trace on `sonnet` now, as it already did on
   `opus`.
+- Requires pydantic-ai 2.84 or later, the first release that knows the 5.6
+  models; with an older one, `/search` partway into a chat fails on them.
 
 ## [0.7.0] - 2026-12-19
 
